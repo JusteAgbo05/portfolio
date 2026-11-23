@@ -29,20 +29,13 @@ export interface Translations {
     subtitle: string;
     scroll: string;
     primaryCta: string;
-    secondaryCta: string;
+    portraitAlt: string;
   };
   intro: {
     eyebrow: string;
-    title: string;
-    description: string;
-    choosePath: string;
-    recruiter: string;
-    recruiterDescription: string;
-    collaborate: string;
-    collaborateDescription: string;
-    discover: string;
-    discoverDescription: string;
-    skip: string;
+    name: string;
+    role: string;
+    enter: string;
   };
   about: {
     eyebrow: string;
@@ -53,6 +46,12 @@ export interface Translations {
     p4: string;
     cvView: string;
     cvDownload: string;
+    photosLabel: string;
+    photoAlt: string;
+    photoPrevious: string;
+    photoNext: string;
+    photoPlay: string;
+    photoPause: string;
   };
   timeline: {
     label: string;
@@ -96,6 +95,11 @@ export interface Translations {
     title: string;
     subtitle: string;
     empty: string;
+    listLabel: string;
+    previous: string;
+    next: string;
+    play: string;
+    pause: string;
   };
   contact: {
     eyebrow: string;
@@ -169,37 +173,36 @@ export const translations: Record<Lang, Translations> = {
       musicError: 'Impossible de lire la musique. Vérifie le fichier public/audio/portfolio.mp3.',
     },
     hero: {
-      eyebrow: 'profil: développeur full-stack · parcours ML engineer',
-      title: 'Concevoir des applications web intelligentes.',
+      eyebrow: 'développement web · parcours ML Engineer',
+      title: 'Développeur web full-stack & ML Engineer en devenir.',
       subtitle:
-        "Je conçois des applications web complètes, du modèle de données à l'interface utilisateur, en y intégrant le Machine Learning pour dépasser les simples fonctionnalités CRUD et apporter une réelle valeur métier.",
+        "Je conçois des applications web complètes avec React, Laravel et PHP/MySQL. En parallèle, je me forme au Machine Learning à l’Académie des Mathématiques Appliquées pour enrichir mon expertise et créer des solutions intelligentes.",
       scroll: 'scroller pour me découvrir',
-      primaryCta: 'Voir mes projets',
-      secondaryCta: 'Me contacter',
+      primaryCta: 'Découvrir mon parcours',
+      portraitAlt: 'Portrait de Vivien AGBO',
     },
     intro: {
-      eyebrow: 'VIVIEN AGBO · PORTFOLIO',
-      title: 'Du signal à la solution.',
-      description: 'Développement web, Data & IA, projets d’équipe : des idées transformées en outils utiles.',
-      choosePath: 'Choisis le parcours qui t’intéresse',
-      recruiter: 'Recruter',
-      recruiterDescription: 'Voir les expériences, compétences et projets livrés.',
-      collaborate: 'Collaborer',
-      collaborateDescription: 'Explorer les projets réalisés en équipe.',
-      discover: 'Découvrir',
-      discoverDescription: 'Parcourir tous les projets et le parcours.',
-      skip: 'Passer l’introduction',
+      eyebrow: 'portfolio de',
+      name: 'Vivien Agbo',
+      role: 'Développeur web full-stack · parcours ML Engineer',
+      enter: 'Découvrir',
     },
-   about: {
-  eyebrow: "qui suis-je ?",
-  title: "À propos de moi",
-  p1: "Je m'appelle Vivien AGBO. Passionné par les sciences, les technologies et l'intelligence artificielle, je conçois des solutions numériques en alliant rigueur méthodologique et créativité.",
-  p2: "Sur le plan du développement web, je crée des applications complètes, dynamiques et performantes. Je m'appuie principalement sur React pour concevoir des interfaces modernes, ainsi que sur Laravel et PHP/MySQL pour bâtir des architectures dorsales fiables et des API REST.",
-  p3: "En parallèle, je me forme activement en Machine Learning au sein de l'Académie des Mathématiques Appliquées, afin d'apprendre à concevoir et intégrer des modèles prédictifs dans des applications concrètes.",
-  p4: "Ma démarche repose sur une conviction : transformer des problématiques ou des données complexes en outils numériques simples, intuitifs et à fort impact au quotidien.",
-  cvView: "Voir mon CV",
-  cvDownload: "Télécharger mon CV",
-},
+    about: {
+      eyebrow: 'qui suis-je ?',
+      title: 'À propos de moi',
+      p1: "Mon parcours commence par une curiosité pour les sciences et les systèmes qui nous entourent. En étudiant l'hydrologie quantitative et la gestion intégrée des ressources en eau à l'INE, j'ai appris à analyser des phénomènes complexes et à m'appuyer sur les données.",
+      p2: "Cette formation m'a donné envie d'aller plus loin : transformer l'analyse en outils concrets et accessibles. Je me suis tourné vers le développement web pour concevoir des applications complètes, avec React, Laravel, PHP/MySQL et des API REST.",
+      p3: "Ce qui me motive, c'est de comprendre un problème dans son ensemble, puis de construire une solution utile. Aujourd'hui, j'approfondis aussi le Machine Learning à l'Académie des Mathématiques Appliquées pour intégrer l'IA à des projets concrets.",
+      p4: "Je garde le même fil conducteur : mettre les sciences, les données et le numérique au service de solutions simples, fiables et utiles au quotidien.",
+      cvView: 'Voir mon CV',
+      cvDownload: 'Télécharger mon CV',
+      photosLabel: 'Photos de Vivien AGBO',
+      photoAlt: 'Portrait de Vivien AGBO',
+      photoPrevious: 'Photo précédente',
+      photoNext: 'Photo suivante',
+      photoPlay: 'Reprendre le défilement des photos',
+      photoPause: 'Mettre le défilement des photos en pause',
+    },
     timeline: {
       label: 'parcours',
       steps: [
@@ -267,6 +270,11 @@ export const translations: Record<Lang, Translations> = {
       title: 'Distinctions & Récompenses',
       subtitle: 'Reconnaissance pour le travail accompli',
       empty: 'Aucune distinction pour l’instant — ajoute-en dans src/data/awards.ts.',
+      listLabel: 'Certificats et distinctions',
+      previous: 'Certificats précédents',
+      next: 'Certificats suivants',
+      play: 'Reprendre le défilement automatique',
+      pause: 'Mettre le défilement automatique en pause',
     },
     contact: {
       eyebrow: 'section: contact',
@@ -339,37 +347,36 @@ export const translations: Record<Lang, Translations> = {
       musicError: 'Unable to play music. Check the file public/audio/portfolio.mp3.',
     },
     hero: {
-      eyebrow: 'profile: full-stack developer · ML engineer track',
-      title: 'Building intelligent web applications',
+      eyebrow: 'web development · ML Engineer track',
+      title: 'Full-stack web developer & aspiring ML Engineer.',
       subtitle:
-        "I build end-to-end web applications, from database architecture to intuitive user interfaces, integrating Machine Learning to go beyond standard CRUD and deliver real-world business value.",
+        'I build end-to-end web applications with React, Laravel, and PHP/MySQL. Alongside that, I am training in Machine Learning at the Académie des Mathématiques Appliquées to expand my expertise and create intelligent solutions.',
       scroll: 'scroll to discover me',
-      primaryCta: 'View my projects',
-      secondaryCta: 'Get in touch',
+      primaryCta: 'Discover my journey',
+      portraitAlt: 'Portrait of Vivien AGBO',
     },
     intro: {
-      eyebrow: 'VIVIEN AGBO · PORTFOLIO',
-      title: 'From signal to solution.',
-      description: 'Web development, Data & AI, team projects: turning ideas into useful tools.',
-      choosePath: 'Choose the path that interests you',
-      recruiter: 'Recruit',
-      recruiterDescription: 'See experience, skills, and shipped projects.',
-      collaborate: 'Collaborate',
-      collaborateDescription: 'Explore projects built with a team.',
-      discover: 'Explore',
-      discoverDescription: 'Browse all projects and the full journey.',
-      skip: 'Skip introduction',
+      eyebrow: 'portfolio of',
+      name: 'Vivien Agbo',
+      role: 'Full-stack web developer · ML Engineer track',
+      enter: 'Explore',
     },
-   about: {
-  eyebrow: "who am I?",
-  title: "About Me",
-  p1: "My name is Vivien AGBO. Driven by science, technology, and artificial intelligence, I craft digital solutions that bridge rigorous analysis with creative software engineering.",
-  p2: "As a full-stack web developer, I build dynamic, scalable, and responsive applications. My core stack includes React for modern interfaces, alongside Laravel and PHP/MySQL for solid back-ends and robust REST APIs.",
-  p3: "In parallel, I am actively training in Machine Learning at the Académie des Mathématiques Appliquées, learning to build and integrate predictive models into real-world applications.",
-  p4: "My core goal is straightforward: turning complex data and challenging problems into clean, accessible, and high-impact digital tools.",
-  cvView: "View Resume",
-  cvDownload: "Download Resume",
-},
+    about: {
+      eyebrow: 'who am I?',
+      title: 'About Me',
+      p1: "My journey began with a curiosity about science and the systems around us. Studying quantitative hydrology and integrated water resource management at INE taught me to analyze complex situations and rely on data.",
+      p2: "That background made me want to go further: turning analysis into practical, accessible tools. I moved into web development to build complete applications with React, Laravel, PHP/MySQL, and REST APIs.",
+      p3: "What motivates me is understanding a problem as a whole, then building a useful solution. I am also deepening my Machine Learning skills at the Académie des Mathématiques Appliquées to bring AI into practical projects.",
+      p4: "The thread running through it all is the same: using science, data, and technology to create simple, reliable tools that make a difference in everyday life.",
+      cvView: 'View Resume',
+      cvDownload: 'Download Resume',
+      photosLabel: 'Photos of Vivien AGBO',
+      photoAlt: 'Portrait of Vivien AGBO',
+      photoPrevious: 'Previous photo',
+      photoNext: 'Next photo',
+      photoPlay: 'Resume photo rotation',
+      photoPause: 'Pause photo rotation',
+    },
     timeline: {
       label: 'journey',
       steps: [
@@ -437,6 +444,11 @@ export const translations: Record<Lang, Translations> = {
       title: 'Awards & Recognition',
       subtitle: 'Recognition for the work put in',
       empty: 'No awards yet — add some in src/data/awards.ts.',
+      listLabel: 'Certificates and awards',
+      previous: 'Previous certificates',
+      next: 'Next certificates',
+      play: 'Resume automatic scrolling',
+      pause: 'Pause automatic scrolling',
     },
     contact: {
       eyebrow: 'section: contact',

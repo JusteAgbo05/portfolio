@@ -33,7 +33,15 @@ export function AboutSection() {
       </h2>
 
       <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
-        <PhotoCarousel photos={PHOTOS} />
+        <PhotoCarousel
+          photos={PHOTOS}
+          label={t.about.photosLabel}
+          photoAlt={t.about.photoAlt}
+          previousLabel={t.about.photoPrevious}
+          nextLabel={t.about.photoNext}
+          playLabel={t.about.photoPlay}
+          pauseLabel={t.about.photoPause}
+        />
 
         <div className="space-y-5" style={{ color: 'var(--text-secondary)' }}>
           <p className="text-base leading-relaxed">

@@ -64,9 +64,4 @@ a {
     scroll-behavior: auto !important;
   }
 
-  /* exception volontaire : le carrousel de certificats doit toujours défiler */
-  .awards-marquee-track {
-    animation-duration: var(--marquee-duration, 30s) !important;
-    animation-iteration-count: infinite !important;
-  }
 }

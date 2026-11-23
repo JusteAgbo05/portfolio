@@ -1,0 +1,14 @@
+.awards-carousel {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: var(--line) transparent;
+  scrollbar-width: thin;
+}
+
+.awards-carousel-track {
+  display: flex;
+  width: max-content;
+  padding-bottom: 12px;
+}
