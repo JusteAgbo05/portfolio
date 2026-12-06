@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import type { Project } from '../../data/projects';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { EauEnsembleArtwork } from '../EauEnsembleArtwork';
+import './project-card.css';
 
 interface ProjectCardProps {
   project: Project;
@@ -20,10 +21,10 @@ export function ProjectCard({ project, visibleTagCount = 4 }: ProjectCardProps) 
   return (
     <Link
       to={`/projets/${project.id}`}
-      className="block text-left w-full rounded-xl overflow-hidden group transition-transform duration-300 hover:-translate-y-1 focus-visible:-translate-y-1"
+      className="project-card block text-left w-full rounded-xl overflow-hidden group transition-transform duration-300 hover:-translate-y-1 focus-visible:-translate-y-1"
       style={{ background: 'var(--surface)', border: '0.5px solid var(--line)' }}
     >
-      <div className="relative aspect-video overflow-hidden" style={{ background: 'var(--bg)' }}>
+      <div className="project-card__image relative aspect-video overflow-hidden" style={{ background: 'var(--bg)' }}>
         {cover ? (
           <img
             src={cover}
@@ -47,6 +48,9 @@ export function ProjectCard({ project, visibleTagCount = 4 }: ProjectCardProps) 
             background: 'linear-gradient(to top, rgba(11,14,18,0.55), transparent)',
           }}
         />
+        <span className="project-card__image-label" aria-hidden="true">
+          {t.projectDetail.explore} →
+        </span>
       </div>
 
       <div className="p-5">

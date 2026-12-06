@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Menu, Pause, Play, X } from 'lucide-react';
 import { FaEnvelope,FaGithub, FaLinkedin } from 'react-icons/fa';
@@ -18,6 +18,24 @@ export function Header() {
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [musicError, setMusicError] = useState('');
   const audioRef = useRef<HTMLAudioElement>(null);
+
+  useEffect(() => {
+    async function playFromOpening() {
+      const audio = audioRef.current;
+      if (!audio) return;
+
+      setMusicError('');
+      try {
+        await audio.play();
+      } catch {
+        setMusicPlaying(false);
+        setMusicError(t.nav.musicError);
+      }
+    }
+
+    window.addEventListener('portfolio:music-play', playFromOpening);
+    return () => window.removeEventListener('portfolio:music-play', playFromOpening);
+  }, [t.nav.musicError]);
 
   const toggleMusic = async () => {
     const audio = audioRef.current;
@@ -72,8 +90,10 @@ export function Header() {
       />
       <div className="max-w-screen-2xl mx-auto flex items-center justify-between">
         <Link
-          to="/"
+          to="/?intro=1"
           className="text-sm font-medium tracking-wide"
+          aria-label="Retour à l’introduction du portfolio"
+          title="Retour à l’introduction"
           style={{ fontFamily: 'var(--font-display)', color: 'var(--text)' }}
         >
           VA.

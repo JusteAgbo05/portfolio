@@ -11,7 +11,9 @@ import { ContactSection } from '../sections/ContactSection';
 import { useActiveSection } from '../hooks/useActiveSection';
 import { useHashScroll } from '../hooks/useHashScroll';
 import { PortfolioOpening } from '../components/PortfolioOpening';
+import { Reveal } from '../components/Reveal';
 import type { ProjectCategory } from '../data/projects';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 const Hero3D = lazy(() => import('../components/hero/Hero3D').then(({ Hero3D }) => ({ default: Hero3D })));
 
@@ -31,8 +33,9 @@ const SECTION_PROGRESS: Record<string, number> = {
 
 const OPENING_SESSION_KEY = 'portfolio-opening-seen';
 
-function shouldShowOpening() {
+function shouldShowOpening(search: string) {
   if (typeof window === 'undefined') return false;
+  if (new URLSearchParams(search).get('intro') === '1') return true;
 
   try {
     return !window.location.hash && window.sessionStorage.getItem(OPENING_SESSION_KEY) !== '1';
@@ -47,10 +50,19 @@ function shouldShowOpening() {
 */
 export function HomePage() {
   useHashScroll();
+  const location = useLocation();
+  const navigate = useNavigate();
   const [projectFilter, setProjectFilter] = useState<ProjectCategory | 'all'>('all');
-  const [openingOpen, setOpeningOpen] = useState(shouldShowOpening);
+  const [openingOpen, setOpeningOpen] = useState(() => shouldShowOpening(location.search));
   const activeSection = useActiveSection(SECTION_IDS) ?? 'hero';
   const progress = SECTION_PROGRESS[activeSection] ?? 0;
+
+  useEffect(() => {
+    if (new URLSearchParams(location.search).get('intro') !== '1') return;
+
+    setOpeningOpen(true);
+    navigate('/', { replace: true });
+  }, [location.search, navigate]);
 
   useEffect(() => {
     if (!openingOpen) return;
@@ -84,14 +96,14 @@ export function HomePage() {
       </div>
       <div className="relative z-10">
         <HeroSection />
-        <AboutSection />
-        <FormationSection />
-        <ExperienceSection />
+        <Reveal><AboutSection /></Reveal>
+        <Reveal><FormationSection /></Reveal>
+        <Reveal><ExperienceSection /></Reveal>
         <ProjectsSection activeFilter={projectFilter} onFilterChange={setProjectFilter} />
-        <SkillsSection />
-        <AwardsSection />
-        <NotesSection />
-        <ContactSection />
+        <Reveal><SkillsSection /></Reveal>
+        <Reveal><AwardsSection /></Reveal>
+        <Reveal><NotesSection /></Reveal>
+        <Reveal><ContactSection /></Reveal>
       </div>
       {openingOpen && <PortfolioOpening onEnter={closeOpening} />}
     </div>

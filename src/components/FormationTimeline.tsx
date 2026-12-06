@@ -1,15 +1,49 @@
 import { MapPin, Calendar } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { education } from '../data/education';
 import { useLanguage } from '../i18n/LanguageContext';
 
 export function FormationTimeline() {
   const { t, lang } = useLanguage();
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    let animationFrame = 0;
+
+    function updateProgress() {
+      cancelAnimationFrame(animationFrame);
+      animationFrame = requestAnimationFrame(() => {
+        const timeline = timelineRef.current;
+        if (!timeline) return;
+
+        const bounds = timeline.getBoundingClientRect();
+        const start = window.innerHeight * 0.72;
+        const travel = bounds.height + window.innerHeight * 0.37;
+        setProgress(Math.max(0, Math.min(1, (start - bounds.top) / travel)));
+      });
+    }
+
+    updateProgress();
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress);
+    return () => {
+      cancelAnimationFrame(animationFrame);
+      window.removeEventListener('scroll', updateProgress);
+      window.removeEventListener('resize', updateProgress);
+    };
+  }, []);
 
   return (
-    <div className="relative pl-8">
+    <div ref={timelineRef} className="relative pl-8">
       <div
         className="absolute left-[7px] top-2 bottom-2 w-px"
         style={{ background: 'var(--line)' }}
+      />
+      <div
+        className="formation-timeline__progress absolute left-[7px] top-2 bottom-2 w-px origin-top transition-transform duration-150 ease-out"
+        aria-hidden="true"
+        style={{ background: 'var(--cyan)', transform: `scaleY(${progress})` }}
       />
 
       <div className="space-y-8">

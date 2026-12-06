@@ -1,9 +1,12 @@
-import { lazy, Suspense, useEffect, useRef, type MouseEvent } from 'react';
-import { ArrowDown } from 'lucide-react';
+import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
+import { Play } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import './portfolio-opening.css';
 
 const Hero3D = lazy(() => import('./hero/Hero3D').then(({ Hero3D }) => ({ default: Hero3D })));
+const PHOTOS = ['/photos/photo_1.jpg', '/photos/photo_2.jpg', '/photos/photo_3.jpg'];
+const LETTER_STAGGER_MS = 55;
+const NAME_START_DELAY_MS = 180;
 
 interface PortfolioOpeningProps {
   onEnter: () => void;
@@ -12,6 +15,12 @@ interface PortfolioOpeningProps {
 export function PortfolioOpening({ onEnter }: PortfolioOpeningProps) {
   const { t } = useLanguage();
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const [hoveredPhoto, setHoveredPhoto] = useState<number | null>(null);
+  const [focusedPhoto, setFocusedPhoto] = useState<number | null>(null);
+  const [selectedPhoto, setSelectedPhoto] = useState<number | null>(null);
+  const [reducedMotion, setReducedMotion] = useState(
+    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -20,15 +29,31 @@ export function PortfolioOpening({ onEnter }: PortfolioOpeningProps) {
     dialog.showModal();
 
     function handleEnter(event: KeyboardEvent) {
-      if (event.key === 'Enter') onEnter();
+      if (event.key !== 'Enter') return;
+      const target = event.target;
+      if (target instanceof HTMLElement && target.closest('button, a, input, select, textarea')) return;
+      onEnter();
     }
 
     window.addEventListener('keydown', handleEnter);
     return () => window.removeEventListener('keydown', handleEnter);
   }, [onEnter]);
 
+  useEffect(() => {
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const updatePreference = () => setReducedMotion(motionPreference.matches);
+
+    motionPreference.addEventListener('change', updatePreference);
+    return () => motionPreference.removeEventListener('change', updatePreference);
+  }, []);
+
   function handleBackdrop(event: MouseEvent<HTMLDialogElement>) {
     if (event.target === event.currentTarget) onEnter();
+  }
+
+  function enterWithMusic() {
+    window.dispatchEvent(new Event('portfolio:music-play'));
+    onEnter();
   }
 
   return (
@@ -43,9 +68,11 @@ export function PortfolioOpening({ onEnter }: PortfolioOpeningProps) {
       onClick={handleBackdrop}
     >
       <div className="portfolio-opening__neural" aria-hidden="true">
-        <Suspense fallback={null}>
-          <Hero3D progress={0} />
-        </Suspense>
+        {!reducedMotion && (
+          <Suspense fallback={null}>
+            <Hero3D progress={0} />
+          </Suspense>
+        )}
       </div>
 
       <div className="portfolio-opening__grain" aria-hidden="true" />
@@ -53,28 +80,76 @@ export function PortfolioOpening({ onEnter }: PortfolioOpeningProps) {
       <div className="portfolio-opening__content">
         <p className="portfolio-opening__eyebrow">{t.intro.eyebrow}</p>
         <div className="portfolio-opening__identity">
-          <h1 className="portfolio-opening__name" aria-label={t.intro.name}>
-            <span>{t.intro.name.split(' ')[0]}</span>
-            <span>{t.intro.name.split(' ').slice(1).join(' ')}</span>
+          <h1 className="portfolio-opening__name">
+            <span className="portfolio-opening__sr-only">{t.intro.name}</span>
+            <span className="portfolio-opening__name-line" aria-hidden="true">
+              {Array.from(t.intro.name.split(' ')[0]).map((letter, index) => (
+                <span
+                  key={`${letter}-${index}`}
+                  className="portfolio-opening__letter"
+                  style={{ '--letter-delay': `${NAME_START_DELAY_MS + index * LETTER_STAGGER_MS}ms` } as CSSProperties}
+                >
+                  {letter}
+                </span>
+              ))}
+            </span>
+            <span className="portfolio-opening__name-line portfolio-opening__name-line--accent" aria-hidden="true">
+              {Array.from(t.intro.name.split(' ').slice(1).join(' ')).map((letter, index) => (
+                <span
+                  key={`${letter}-${index}`}
+                  className="portfolio-opening__letter"
+                  style={{ '--letter-delay': `${NAME_START_DELAY_MS + (t.intro.name.split(' ')[0].length + index) * LETTER_STAGGER_MS}ms` } as CSSProperties}
+                >
+                  {letter}
+                </span>
+              ))}
+            </span>
           </h1>
-          <figure className="portfolio-opening__portrait">
-            <img
-              src="/photos/photo_3.jpg"
-              alt={t.hero.portraitAlt}
-              fetchPriority="high"
-            />
-          </figure>
+          <div className="portfolio-opening__gallery" role="group" aria-label={t.intro.photosLabel}>
+            {PHOTOS.map((photo, index) => (
+              <button
+                key={photo}
+                type="button"
+                className={[
+                  'portfolio-opening__frame',
+                  `portfolio-opening__frame--${index + 1}`,
+                  hoveredPhoto === index || focusedPhoto === index || selectedPhoto === index
+                    ? 'portfolio-opening__frame--active'
+                    : '',
+                ].filter(Boolean).join(' ')}
+                aria-label={`${t.intro.selectPhoto} ${index + 1}`}
+                aria-pressed={selectedPhoto === index}
+                onMouseEnter={() => setHoveredPhoto(index)}
+                onMouseLeave={() => setHoveredPhoto(null)}
+                onFocus={() => setFocusedPhoto(index)}
+                onBlur={() => setFocusedPhoto(null)}
+                onClick={() => setSelectedPhoto(index)}
+              >
+                <img
+                  src={photo}
+                  alt={t.intro.photoAlt}
+                  fetchPriority={index === 0 ? 'high' : undefined}
+                />
+                <span className="portfolio-opening__frame-caption">{`0${index + 1} / ${PHOTOS.length}`}</span>
+              </button>
+            ))}
+          </div>
         </div>
         <p className="portfolio-opening__role">{t.intro.role}</p>
 
-        <button type="button" className="portfolio-opening__enter" onClick={onEnter}>
-          <span>{t.intro.enter}</span>
-          <ArrowDown size={16} aria-hidden="true" />
-        </button>
+        <div className="portfolio-opening__actions">
+          <button type="button" className="portfolio-opening__enter" onClick={enterWithMusic}>
+            <Play size={14} aria-hidden="true" />
+            <span>{t.intro.enterWithMusic}</span>
+          </button>
+          <button type="button" className="portfolio-opening__enter portfolio-opening__enter--quiet" onClick={onEnter}>
+            <span>{t.intro.enterWithoutMusic}</span>
+          </button>
+        </div>
       </div>
 
       <span className="portfolio-opening__monogram" aria-hidden="true">VA</span>
-      <span className="portfolio-opening__hint" aria-hidden="true">Entrée</span>
+      <span className="portfolio-opening__hint" aria-hidden="true">{t.intro.keyboardHint}</span>
     </dialog>
   );
 }

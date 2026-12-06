@@ -64,4 +64,15 @@ a {
     scroll-behavior: auto !important;
   }
 
+  .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .formation-timeline__progress {
+    transform: scaleY(1) !important;
+    transition: none !important;
+  }
+
 }

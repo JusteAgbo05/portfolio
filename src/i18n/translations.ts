@@ -35,7 +35,16 @@ export interface Translations {
     eyebrow: string;
     name: string;
     role: string;
-    enter: string;
+    enterWithMusic: string;
+    enterWithoutMusic: string;
+    keyboardHint: string;
+    photosLabel: string;
+    photoAlt: string;
+    selectPhoto: string;
+    previousPhoto: string;
+    nextPhoto: string;
+    playPhotos: string;
+    pausePhotos: string;
   };
   about: {
     eyebrow: string;
@@ -179,13 +188,22 @@ export const translations: Record<Lang, Translations> = {
         "Je conçois des applications web complètes avec React, Laravel et PHP/MySQL. En parallèle, je me forme au Machine Learning à l’Académie des Mathématiques Appliquées pour enrichir mon expertise et créer des solutions intelligentes.",
       scroll: 'scroller pour me découvrir',
       primaryCta: 'Découvrir mon parcours',
-      portraitAlt: 'Portrait de Vivien AGBO',
+      portraitAlt: 'Portrait de Juste Vivien Sèdjro AGBO',
     },
     intro: {
       eyebrow: 'portfolio de',
       name: 'Vivien Agbo',
       role: 'Développeur web full-stack · parcours ML Engineer',
-      enter: 'Découvrir',
+      enterWithMusic: 'Entrer avec la musique',
+      enterWithoutMusic: 'Entrer sans musique',
+      keyboardHint: 'Appuyez sur Entrée pour continuer',
+      photosLabel: 'Photos de Vivien AGBO',
+      photoAlt: 'Portrait de Vivien AGBO',
+      selectPhoto: 'Sélectionner la photo',
+      previousPhoto: 'Photo précédente',
+      nextPhoto: 'Photo suivante',
+      playPhotos: 'Reprendre le défilement des photos',
+      pausePhotos: 'Mettre le défilement des photos en pause',
     },
     about: {
       eyebrow: 'qui suis-je ?',
@@ -353,13 +371,22 @@ export const translations: Record<Lang, Translations> = {
         'I build end-to-end web applications with React, Laravel, and PHP/MySQL. Alongside that, I am training in Machine Learning at the Académie des Mathématiques Appliquées to expand my expertise and create intelligent solutions.',
       scroll: 'scroll to discover me',
       primaryCta: 'Discover my journey',
-      portraitAlt: 'Portrait of Vivien AGBO',
+      portraitAlt: 'Portrait of Juste Vivien Sèdjro AGBO',
     },
     intro: {
       eyebrow: 'portfolio of',
       name: 'Vivien Agbo',
       role: 'Full-stack web developer · ML Engineer track',
-      enter: 'Explore',
+      enterWithMusic: 'Enter with music',
+      enterWithoutMusic: 'Enter without music',
+      keyboardHint: 'Press Enter to continue',
+      photosLabel: 'Photos of Vivien AGBO',
+      photoAlt: 'Portrait of Vivien AGBO',
+      selectPhoto: 'Select photo',
+      previousPhoto: 'Previous photo',
+      nextPhoto: 'Next photo',
+      playPhotos: 'Resume photo slideshow',
+      pausePhotos: 'Pause photo slideshow',
     },
     about: {
       eyebrow: 'who am I?',

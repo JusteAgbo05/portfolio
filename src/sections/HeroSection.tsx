@@ -52,7 +52,7 @@ export function HeroSection() {
             className="absolute bottom-0 inset-x-0 px-4 py-3 text-xs"
             style={{ fontFamily: 'var(--font-display)', color: 'var(--text)', background: 'var(--header-bg)', backdropFilter: 'blur(8px)' }}
           >
-            Vivien AGBO
+            Juste Vivien Sèdjro AGBO
           </figcaption>
         </figure>
       </div>

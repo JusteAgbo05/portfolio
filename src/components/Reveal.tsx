@@ -14,7 +14,7 @@ export function Reveal({ children, delayMs = 0, threshold = 0.15, className }: R
   return (
     <div
       ref={ref}
-      className={className}
+      className={className ? `scroll-reveal ${className}` : 'scroll-reveal'}
       style={{
         opacity: inView ? 1 : 0,
         transform: inView ? 'translateY(0)' : 'translateY(24px)',
