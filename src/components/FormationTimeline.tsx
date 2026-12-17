@@ -1,4 +1,4 @@
-import { MapPin, Calendar } from 'lucide-react';
+import { MapPin, Calendar, Award } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { education } from '../data/education';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -85,6 +85,20 @@ export function FormationTimeline() {
                 <h3 className="text-base font-medium mb-2" style={{ color: 'var(--text)' }}>
                   {degree}
                 </h3>
+
+                {item.isValedictorian && (
+                  <span
+                    className="inline-flex items-center gap-1.5 text-xs px-2 py-1 rounded-md mb-3"
+                    style={{
+                      fontFamily: 'var(--font-display)',
+                      background: 'var(--amber-dim)',
+                      color: 'var(--amber)',
+                    }}
+                  >
+                    <Award size={13} aria-hidden="true" />
+                    {t.formation.valedictorian}
+                  </span>
+                )}
 
                 <div className="flex items-center gap-2 text-sm mb-1.5" style={{ color: 'var(--text-secondary)' }}>
                   <MapPin size={14} />

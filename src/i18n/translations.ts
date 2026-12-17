@@ -22,6 +22,10 @@ export interface Translations {
     musicLabel: string;
     musicActive: string;
     musicError: string;
+    themeChange: string;
+    themeLight: string;
+    themeOcean: string;
+    themeDark: string;
   };
   hero: {
     eyebrow: string;
@@ -95,9 +99,10 @@ export interface Translations {
     eyebrow: string;
     title: string;
     intro: string;
-    project: string;
+    categoriesLabel: string;
+    applied: string;
+    fundamentals: string;
     learning: string;
-    foundation: string;
   };
   awards: {
     eyebrow: string;
@@ -131,6 +136,7 @@ export interface Translations {
   };
   footer: {
     credit: string;
+    views: string;
   };
   notFound: {
     code: string;
@@ -155,6 +161,7 @@ export interface Translations {
     title: string;
     ongoing: string;
     completed: string;
+    valedictorian: string;
   };
   experience: {
     eyebrow: string;
@@ -180,6 +187,10 @@ export const translations: Record<Lang, Translations> = {
       musicLabel: 'Musique',
       musicActive: 'Son actif',
       musicError: 'Impossible de lire la musique. Vérifie le fichier public/audio/portfolio.mp3.',
+      themeChange: 'Changer de thème',
+      themeLight: 'Passer au thème clair',
+      themeOcean: 'Passer au thème océan',
+      themeDark: 'Passer au thème sombre',
     },
     hero: {
       eyebrow: 'développement web · parcours ML Engineer',
@@ -278,10 +289,11 @@ export const translations: Record<Lang, Translations> = {
     skills: {
       eyebrow: 'section: compétences',
       title: 'Technologies et outils que j\'utilise',
-      intro: 'Une lecture transparente de mes compétences : ce que j’ai déjà mis en œuvre, ce que j’approfondis dans mon parcours ML Engineer et les bases sur lesquelles je m’appuie.',
-      project: 'appliqué en projet',
-      learning: 'en apprentissage',
-      foundation: 'fondamentaux',
+      intro: 'Mes compétences, classées par domaine et présentées avec leur niveau actuel.',
+      categoriesLabel: 'Catégories de compétences',
+      applied: 'Appliqué en projet',
+      fundamentals: 'Fondamentaux',
+      learning: 'En apprentissage',
     },
     awards: {
       eyebrow: 'section: distinctions',
@@ -315,6 +327,7 @@ export const translations: Record<Lang, Translations> = {
     },
     footer: {
       credit: '© 2026 Vivien AGBO. Tous droits réservés.',
+      views: 'Visiteurs (24 h)',
     },
     notFound: {
       code: 'error: 404 · not found',
@@ -340,6 +353,7 @@ export const translations: Record<Lang, Translations> = {
       title: 'Formation',
       ongoing: 'En cours',
       completed: 'Terminé',
+      valedictorian: 'Major de promotion',
     },
     experience: {
       eyebrow: 'section: expérience',
@@ -363,6 +377,10 @@ export const translations: Record<Lang, Translations> = {
       musicLabel: 'Music',
       musicActive: 'Sound on',
       musicError: 'Unable to play music. Check the file public/audio/portfolio.mp3.',
+      themeChange: 'Change theme',
+      themeLight: 'Switch to light theme',
+      themeOcean: 'Switch to ocean theme',
+      themeDark: 'Switch to dark theme',
     },
     hero: {
       eyebrow: 'web development · ML Engineer track',
@@ -461,10 +479,11 @@ export const translations: Record<Lang, Translations> = {
     skills: {
       eyebrow: 'section: skills',
       title: 'Technologies and tools I use',
-      intro: 'A transparent view of my skills: what I have already applied in projects, what I am deepening in my ML Engineer track, and the foundations I rely on.',
-      project: 'applied in projects',
-      learning: 'currently learning',
-      foundation: 'foundations',
+      intro: 'My skills, grouped by field and shown with their current level.',
+      categoriesLabel: 'Skill categories',
+      applied: 'Applied in projects',
+      fundamentals: 'Fundamentals',
+      learning: 'Currently learning',
     },
     awards: {
       eyebrow: 'section: awards',
@@ -498,6 +517,7 @@ export const translations: Record<Lang, Translations> = {
     },
     footer: {
       credit: '© 2026 Vivien AGBO. All rights reserved.',
+      views: 'Visitors (24h)',
     },
     notFound: {
       code: 'error: 404 · not found',
@@ -523,6 +543,7 @@ export const translations: Record<Lang, Translations> = {
       title: 'Education',
       ongoing: 'Ongoing',
       completed: 'Completed',
+      valedictorian: 'Top of the class',
     },
     experience: {
       eyebrow: 'section: experience',

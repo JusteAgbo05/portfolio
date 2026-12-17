@@ -3,6 +3,7 @@ export interface EducationItem {
   status: 'ongoing' | 'completed';
   degree: string;
   degreeEn?: string;
+  isValedictorian?: boolean;
   institution: string;
   location: string;
   period: string; // ex: '2023 - 2026' — à compléter avec tes vraies dates
@@ -27,6 +28,7 @@ export const education: EducationItem[] = [
     status: 'completed',
     degree: 'Licence en Sciences et Technologies (Hydrologie Quantitative et Gestion Intégrée des Ressources en Eau)',
     degreeEn: 'Bachelor of Sciences and Technology (Quantitative Hydrology and Integrated Water Resources Management)',
+    isValedictorian: true,
     institution: "Institut National de l'Eau (INE), boursier, UAC",
     location: 'Abomey-Calavi, Bénin',
     period: '2022 - 2026',

@@ -3,6 +3,7 @@ import { ArrowLeft, Code2, ExternalLink, PlayCircle } from 'lucide-react';
 import { projects } from '../data/projects';
 import { ProjectFrame3D } from '../components/frame/ProjectFrame3D';
 import { useLanguage } from '../i18n/LanguageContext';
+import { NotFoundPage } from './NotFoundPage';
 
 export function ProjectDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -10,18 +11,7 @@ export function ProjectDetailPage() {
   const { lang, t } = useLanguage();
 
   if (!project) {
-    return (
-      <div className="min-h-screen flex flex-col items-center justify-center px-6 text-center">
-        <p style={{ color: 'var(--text-secondary)' }}>{t.projectDetail.notFound}</p>
-        <Link
-          to="/"
-          className="mt-4 text-sm"
-          style={{ fontFamily: 'var(--font-display)', color: 'var(--cyan)' }}
-        >
-          {t.projectDetail.backHome}
-        </Link>
-      </div>
-    );
+    return <NotFoundPage />;
   }
 
   const pitch = lang === 'en' && project.pitchEn ? project.pitchEn : project.pitch;

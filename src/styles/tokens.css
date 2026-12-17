@@ -57,3 +57,22 @@
   --header-bg: rgba(246, 247, 249, 0.85);
 
 }
+
+[data-theme='ocean'] {
+  --bg: #e8f3f1;
+  --surface: #fbfefd;
+  --surface-raised: #d9eae7;
+  --line: #bdd7d2;
+  --line-soft: #d1e4e0;
+
+  --text: #123333;
+  --text-secondary: #466563;
+  --text-muted: #708985;
+
+  --cyan: #087f83;
+  --cyan-dim: rgba(8, 127, 131, 0.25);
+  --amber: #d85f3e;
+  --amber-dim: rgba(216, 95, 62, 0.18);
+
+  --header-bg: rgba(232, 243, 241, 0.88);
+}

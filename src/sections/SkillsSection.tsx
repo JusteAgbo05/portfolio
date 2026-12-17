@@ -1,124 +1,217 @@
 import {
-  SiHtml5,
   SiCss,
+  SiDocker,
+  SiFastapi,
+  SiGit,
+  SiGithub,
+  SiHtml5,
   SiJavascript,
-  SiReact,
+  SiJenkins,
+  SiJupyter,
+  SiLaravel,
+  SiLinux,
+  SiMysql,
   SiNodedotjs,
   SiPhp,
-  SiMysql,
+  SiPostgresql,
   SiPython,
-  SiOpencv,
-  SiGit,
+  SiReact,
+  SiSqlite,
+  SiTailwindcss,
+  SiTypescript,
+  SiVuedotjs,
 } from 'react-icons/si';
-import { Monitor, Server, Cpu, Wrench, Users } from 'lucide-react';
-import { SkillCard } from '../components/SkillCard';
 import type { IconType } from 'react-icons';
+import { useState } from 'react';
+import { SkillCard } from '../components/SkillCard';
+import type { SkillLevel } from '../components/SkillBar';
 import { useLanguage } from '../i18n/LanguageContext';
 
 interface Skill {
   name: string;
-  experience: 'project' | 'learning' | 'foundation';
+  level: SkillLevel;
   icon?: IconType;
+  mark?: string;
 }
 
 interface SkillCategory {
+  id: string;
   label: string;
   labelEn: string;
-  icon: typeof Monitor;
   accent: 'cyan' | 'amber';
   skills: Skill[];
 }
 
 const categories: SkillCategory[] = [
   {
-    label: 'Front-end',
-    labelEn: 'Front-end',
-    icon: Monitor,
-    accent: 'cyan',
-    skills: [
-      { name: 'HTML5', experience: 'project', icon: SiHtml5 },
-      { name: 'CSS3', experience: 'project', icon: SiCss },
-      { name: 'JavaScript (DOM & API)', experience: 'project', icon: SiJavascript },
-      { name: 'React', experience: 'project', icon: SiReact },
-    ],
-  },
-  {
-    label: 'Back-end',
-    labelEn: 'Back-end',
-    icon: Server,
-    accent: 'cyan',
-    skills: [
-      { name: 'PHP / Laravel', experience: 'project', icon: SiPhp },
-      { name: 'MySQL', experience: 'project', icon: SiMysql },
-      { name: 'Node.js', experience: 'foundation', icon: SiNodedotjs },
-      { name: 'API REST', experience: 'project' },
-    ],
-  },
-  {
-    label: 'Data & Machine Learning',
-    labelEn: 'Data & Machine Learning',
-    icon: Cpu,
+    id: 'mathematics',
+    label: 'Bases mathématiques',
+    labelEn: 'Mathematical foundations',
     accent: 'amber',
     skills: [
-      { name: 'Python', experience: 'project', icon: SiPython },
-      { name: 'Machine Learning', experience: 'learning' },
-      { name: 'Computer Vision', experience: 'project', icon: SiOpencv },
+      { name: 'Probabilités', level: 'fundamentals', mark: 'P' },
+      { name: 'Statistiques', level: 'fundamentals', mark: 'σ' },
+      { name: 'Algèbre linéaire', level: 'fundamentals', mark: 'Ax' },
+      { name: 'Analyse mathématique', level: 'fundamentals', mark: '∫' },
+      { name: 'Mathématiques discrètes', level: 'fundamentals', mark: 'ℕ' },
     ],
   },
   {
-    label: 'Outils & DevOps',
-    labelEn: 'Tools & DevOps',
-    icon: Wrench,
+    id: 'programming',
+    label: 'Langages de programmation',
+    labelEn: 'Programming languages',
     accent: 'cyan',
     skills: [
-      { name: 'Git / GitHub', experience: 'project', icon: SiGit },
-      { name: 'VS Code', experience: 'project' },
-      { name: 'Linux', experience: 'foundation' },
+      { name: 'JavaScript', level: 'applied', icon: SiJavascript },
+      { name: 'TypeScript', level: 'applied', icon: SiTypescript },
+      { name: 'Python', level: 'applied', icon: SiPython },
+      { name: 'PHP', level: 'applied', icon: SiPhp },
     ],
   },
-
   {
-    label: 'Soft Skills',
-    labelEn: 'Soft Skills',
-    icon: Users,
+    id: 'ai-data',
+    label: 'IA et données',
+    labelEn: 'AI & data',
+    accent: 'amber',
+    skills: [
+      { name: 'Machine Learning', level: 'learning', mark: 'ML' },
+      { name: 'Deep Learning', level: 'learning', mark: 'DL' },
+      { name: 'Analyse et traitement des données', level: 'applied', mark: 'Σ' },
+      { name: 'Jupyter', level: 'applied', icon: SiJupyter },
+      { name: 'Vision par ordinateur', level: 'applied', mark: 'CV' },
+    ],
+  },
+  {
+    id: 'backend',
+    label: 'Développement backend',
+    labelEn: 'Back-end development',
     accent: 'cyan',
     skills: [
-      { name: 'Gestion de projet', experience: 'project'},
-      { name: 'Résolution de problèmes', experience: 'project' },
-      { name: 'Travail en équipe', experience: 'project' },
+      { name: 'Node.js', level: 'fundamentals', icon: SiNodedotjs },
+      { name: 'Laravel', level: 'applied', icon: SiLaravel },
+      { name: 'FastAPI', level: 'fundamentals', icon: SiFastapi },
+      { name: 'API REST', level: 'applied', mark: 'API' },
+    ],
+  },
+  {
+    id: 'frontend',
+    label: 'Développement frontend',
+    labelEn: 'Front-end development',
+    accent: 'cyan',
+    skills: [
+      { name: 'HTML5', level: 'applied', icon: SiHtml5 },
+      { name: 'CSS', level: 'applied', icon: SiCss },
+      { name: 'Tailwind CSS', level: 'applied', icon: SiTailwindcss },
+      { name: 'React.js', level: 'applied', icon: SiReact },
+      { name: 'Vue.js', level: 'fundamentals', icon: SiVuedotjs },
+    ],
+  },
+  {
+    id: 'databases',
+    label: 'Bases de données',
+    labelEn: 'Databases',
+    accent: 'amber',
+    skills: [
+      { name: 'PostgreSQL', level: 'fundamentals', icon: SiPostgresql },
+      { name: 'MySQL', level: 'applied', icon: SiMysql },
+      { name: 'SQLite', level: 'fundamentals', icon: SiSqlite },
+    ],
+  },
+  {
+    id: 'tools',
+    label: 'Outils',
+    labelEn: 'Tools',
+    accent: 'cyan',
+    skills: [
+      { name: 'Git', level: 'applied', icon: SiGit },
+      { name: 'GitHub', level: 'applied', icon: SiGithub },
+      { name: 'Linux', level: 'fundamentals', icon: SiLinux },
+      { name: 'VS Code', level: 'applied', mark: 'VS' },
+      { name: 'Docker', level: 'fundamentals', icon: SiDocker },
+      { name: 'Jenkins', level: 'learning', icon: SiJenkins },
+    ],
+  },
+  {
+    id: 'personal',
+    label: 'Qualités personnelles',
+    labelEn: 'Personal qualities',
+    accent: 'amber',
+    skills: [
+      { name: 'Résolution de problèmes', level: 'applied', mark: 'Δ' },
+      { name: 'Leadership académique', level: 'applied', mark: 'L' },
+      { name: 'Rigueur', level: 'applied', mark: 'R' },
+      { name: 'Gestion de projet', level: 'applied', mark: 'G' },
+      { name: 'Travail en équipe', level: 'applied', mark: '↗' },
     ],
   },
 ];
 
 export function SkillsSection() {
   const { t, lang } = useLanguage();
+  const [activeCategory, setActiveCategory] = useState(categories[0].id);
+  const selectedCategory = categories.find((category) => category.id === activeCategory) ?? categories[0];
 
   return (
-    <section id="competences" className="px-6 py-24 max-w-5xl mx-auto">
+    <section id="competences" className="px-6 py-24 max-w-6xl mx-auto">
       <p
         className="text-xs tracking-widest mb-3"
         style={{ fontFamily: 'var(--font-display)', color: 'var(--cyan)' }}
       >
         {t.skills.eyebrow}
       </p>
-      <h2 className="text-2xl font-medium mb-12" style={{ color: 'var(--text)' }}>
+      <h2 className="text-2xl font-medium mb-4" style={{ color: 'var(--text)' }}>
         {t.skills.title}
       </h2>
-      <p className="text-sm leading-relaxed max-w-2xl -mt-7 mb-10" style={{ color: 'var(--text-secondary)' }}>
+      <p className="text-sm leading-relaxed max-w-2xl mb-10" style={{ color: 'var(--text-secondary)' }}>
         {t.skills.intro}
       </p>
 
-      <div className="grid gap-6 sm:grid-cols-2">
-        {categories.map((category, i) => (
-          <SkillCard
-            key={category.label}
-            label={lang === 'en' ? category.labelEn : category.label}
-            icon={category.icon}
-            accent={category.accent}
-            skills={category.skills}
-            delayMs={i * 100}
-          />
-        ))}
+      <div className="skills-layout">
+        <div className="skills-categories" role="tablist" aria-label={t.skills.categoriesLabel}>
+          {categories.map((category) => {
+            const isActive = category.id === selectedCategory.id;
+
+            return (
+              <button
+                key={category.id}
+                id={`skill-tab-${category.id}`}
+                className={`skills-category${isActive ? ' is-active' : ''}`}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                aria-controls="skills-panel"
+                onClick={() => setActiveCategory(category.id)}
+              >
+                <span>{lang === 'en' ? category.labelEn : category.label}</span>
+                <span className="skills-category__count" aria-hidden="true">
+                  {String(category.skills.length).padStart(2, '0')}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div
+          className="skills-panel"
+          id="skills-panel"
+          role="tabpanel"
+          aria-labelledby={`skill-tab-${selectedCategory.id}`}
+          key={selectedCategory.id}
+        >
+          <div className="skills-grid">
+            {selectedCategory.skills.map((skill, index) => (
+              <SkillCard
+                key={skill.name}
+                name={skill.name}
+                level={skill.level}
+                icon={skill.icon}
+                mark={skill.mark}
+                accent={selectedCategory.accent}
+                delayMs={index * 45}
+              />
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

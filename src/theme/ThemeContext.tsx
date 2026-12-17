@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 
-type Theme = 'dark' | 'light';
+type Theme = 'dark' | 'light' | 'ocean';
 
 interface ThemeContextValue {
   theme: Theme;
@@ -13,7 +13,8 @@ const STORAGE_KEY = 'portfolio-theme';
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>(() => {
     if (typeof window === 'undefined') return 'dark';
-    return window.localStorage.getItem(STORAGE_KEY) === 'light' ? 'light' : 'dark';
+    const savedTheme = window.localStorage.getItem(STORAGE_KEY);
+    return savedTheme === 'light' || savedTheme === 'ocean' ? savedTheme : 'dark';
   });
 
   useEffect(() => {
@@ -22,7 +23,11 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, [theme]);
 
   function toggleTheme() {
-    setTheme((t) => (t === 'dark' ? 'light' : 'dark'));
+    setTheme((currentTheme) => {
+      if (currentTheme === 'dark') return 'light';
+      if (currentTheme === 'light') return 'ocean';
+      return 'dark';
+    });
   }
 
   return (

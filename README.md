@@ -24,7 +24,8 @@ Portfolio personnel — Développeur full-stack et Data Scientist Junior.
   défilement automatique.
 - **Notes** - aperçus de liens (posts LinkedIn, articles)
 - **Contact** - coordonnées + formulaire (EmailJS)
-- **Thème clair/sombre** et **langue FR/EN**, tous deux persistés
+- **Trois thèmes** (sombre, clair, océan) et **langue FR/EN**, tous deux persistés
+- **Page 404 personnalisée** et compteur de visiteurs journaliers
 
 ## Personnaliser le contenu
 
@@ -58,3 +59,7 @@ npm run dev
 npm run build
 npm run preview   # pour tester le build localement
 ```
+
+## Compteur de visiteurs
+
+Le compteur utilise un endpoint Vercel et un compteur Redis Upstash. Pour l'activer, crée une base Redis Upstash et configure `UPSTASH_REDIS_REST_URL` et `UPSTASH_REDIS_REST_TOKEN` dans les variables d'environnement du projet Vercel. Un visiteur est compté une fois par navigateur sur une période de 24 heures. Sans ces variables, le portfolio reste fonctionnel et le compteur est masqué.
