@@ -57,7 +57,10 @@ export function ProjectFrame3D({ project }: ProjectFrame3DProps) {
           <span className="pf-status">
             {project.version} · {statusLabel(project.status, lang)}
           </span>
-          <span className="pf-tag">{project.stack.join(' · ')}</span>
+          <span className="pf-tag">
+            {project.stack.slice(0, 5).join(' · ')}
+            {project.stack.length > 5 ? ` · +${project.stack.length - 5}` : ''}
+          </span>
         </div>
 
         <div className="pf-browser">

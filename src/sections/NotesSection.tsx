@@ -32,12 +32,12 @@ export function NotesSection() {
       </p>
 
       {/* aperçu à la volée — outil de vérification, ne s'ajoute pas automatiquement au site */}
-      <form onSubmit={handleSubmit} className="flex gap-2 mb-4 max-w-xl">
+      <form onSubmit={handleSubmit} className="flex w-full gap-2 mb-4 max-w-xl">
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder={t.notesPage.previewPlaceholder}
-          className="flex-1 rounded-md px-3 py-2 text-sm outline-none"
+          className="min-w-0 flex-1 rounded-md px-3 py-2 text-sm outline-none"
           style={{
             background: 'var(--surface)',
             border: '0.5px solid var(--line)',
@@ -46,7 +46,7 @@ export function NotesSection() {
         />
         <button
           type="submit"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-md text-sm"
+          className="inline-flex shrink-0 items-center gap-2 px-4 py-2 rounded-md text-sm"
           style={{
             fontFamily: 'var(--font-display)',
             border: '0.5px solid var(--cyan-dim)',

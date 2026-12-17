@@ -7,6 +7,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { ThemeToggle } from './ThemeToggle';
 import { LangToggle } from './LangToggle';
 import { socialLinks } from '../data/socialLinks';
+import { NameSignature } from './NameSignature';
 import './header.css';
 
 const SECTION_IDS = ['hero', 'a-propos', 'formation', 'experiences', 'projets', 'competences', 'distinctions', 'notes', 'contact'] as const;
@@ -91,12 +92,12 @@ export function Header() {
       <div className="max-w-screen-2xl mx-auto flex items-center justify-between">
         <Link
           to="/?intro=1"
-          className="text-sm font-medium tracking-wide"
+          className="header-brand"
           aria-label="Retour à l’introduction du portfolio"
           title="Retour à l’introduction"
-          style={{ fontFamily: 'var(--font-display)', color: 'var(--text)' }}
         >
-          VA.
+          <NameSignature className="header-brand__mark" />
+          <span className="header-brand__dot" aria-hidden="true" />
         </Link>
 
         <nav className="hidden lg:flex items-center gap-6" aria-label="Navigation principale">
@@ -112,7 +113,7 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="header-actions">
           <LangToggle />
           <ThemeToggle />
           <button
@@ -126,13 +127,13 @@ export function Header() {
             {musicPlaying ? <Pause size={15} /> : <Play size={15} />}
             <span>{t.nav.musicLabel}</span>
           </button>
-          <a aria-label="GitHub" href={socialLinks.github} target="_blank" rel="noreferrer" style={{ color: 'var(--text-secondary)' }}>
+          <a className="header-social" aria-label="GitHub" href={socialLinks.github} target="_blank" rel="noreferrer" style={{ color: 'var(--text-secondary)' }}>
             <FaGithub size={18} />
           </a>
-          <a aria-label="LinkedIn" href={socialLinks.linkedin} target="_blank" rel="noreferrer" style={{ color: 'var(--text-secondary)' }}>
+          <a className="header-social" aria-label="LinkedIn" href={socialLinks.linkedin} target="_blank" rel="noreferrer" style={{ color: 'var(--text-secondary)' }}>
             <FaLinkedin size={18} />
           </a>
-          <a aria-label="Envoyer un email" href={`mailto:${socialLinks.email}`} style={{ color: 'var(--text-secondary)' }}>
+          <a className="header-social" aria-label="Envoyer un email" href={`mailto:${socialLinks.email}`} style={{ color: 'var(--text-secondary)' }}>
             <FaEnvelope size={18} />
           </a>
           <button

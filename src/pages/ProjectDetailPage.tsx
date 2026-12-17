@@ -80,7 +80,7 @@ export function ProjectDetailPage() {
           )}
 
           <div className="flex flex-wrap gap-2 mb-8">
-            {project.stack.map((tech) => (
+            {project.stack.slice(0, 5).map((tech) => (
               <span
                 key={tech}
                 className="px-3 py-1.5 rounded-md text-xs"
@@ -94,6 +94,19 @@ export function ProjectDetailPage() {
                 {tech}
               </span>
             ))}
+            {project.stack.length > 5 && (
+              <span
+                className="px-3 py-1.5 rounded-md text-xs"
+                style={{
+                  fontFamily: 'var(--font-display)',
+                  color: 'var(--text-muted)',
+                  border: '0.5px solid var(--line)',
+                  background: 'var(--surface)',
+                }}
+              >
+                +{project.stack.length - 5}
+              </span>
+            )}
           </div>
 
           <div className="flex gap-4">

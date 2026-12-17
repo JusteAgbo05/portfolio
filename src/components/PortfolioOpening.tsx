@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 import { Play } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
+import { NameSignature } from './NameSignature';
 import './portfolio-opening.css';
 
 const Hero3D = lazy(() => import('./hero/Hero3D').then(({ Hero3D }) => ({ default: Hero3D })));
@@ -18,6 +19,8 @@ export function PortfolioOpening({ onEnter }: PortfolioOpeningProps) {
   const [hoveredPhoto, setHoveredPhoto] = useState<number | null>(null);
   const [focusedPhoto, setFocusedPhoto] = useState<number | null>(null);
   const [selectedPhoto, setSelectedPhoto] = useState<number | null>(null);
+  const [isClosing, setIsClosing] = useState(false);
+  const closeTimerRef = useRef<number | null>(null);
   const [reducedMotion, setReducedMotion] = useState(
     () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
   );
@@ -32,12 +35,18 @@ export function PortfolioOpening({ onEnter }: PortfolioOpeningProps) {
       if (event.key !== 'Enter') return;
       const target = event.target;
       if (target instanceof HTMLElement && target.closest('button, a, input, select, textarea')) return;
-      onEnter();
+      closeOpening();
     }
 
     window.addEventListener('keydown', handleEnter);
     return () => window.removeEventListener('keydown', handleEnter);
   }, [onEnter]);
+
+  useEffect(() => () => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+    }
+  }, []);
 
   useEffect(() => {
     const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -47,13 +56,19 @@ export function PortfolioOpening({ onEnter }: PortfolioOpeningProps) {
     return () => motionPreference.removeEventListener('change', updatePreference);
   }, []);
 
-  function handleBackdrop(event: MouseEvent<HTMLDialogElement>) {
-    if (event.target === event.currentTarget) onEnter();
+  function closeOpening(withMusic = false) {
+    if (isClosing) return;
+
+    if (withMusic) {
+      window.dispatchEvent(new Event('portfolio:music-play'));
+    }
+
+    setIsClosing(true);
+    closeTimerRef.current = window.setTimeout(onEnter, reducedMotion ? 80 : 780);
   }
 
-  function enterWithMusic() {
-    window.dispatchEvent(new Event('portfolio:music-play'));
-    onEnter();
+  function handleBackdrop(event: MouseEvent<HTMLDialogElement>) {
+    if (event.target === event.currentTarget) closeOpening();
   }
 
   return (
@@ -63,10 +78,13 @@ export function PortfolioOpening({ onEnter }: PortfolioOpeningProps) {
       aria-label={t.intro.name}
       onCancel={(event) => {
         event.preventDefault();
-        onEnter();
+        closeOpening();
       }}
       onClick={handleBackdrop}
+      data-closing={isClosing ? 'true' : 'false'}
     >
+      <div className="portfolio-opening__door portfolio-opening__door--left" aria-hidden="true" />
+      <div className="portfolio-opening__door portfolio-opening__door--right" aria-hidden="true" />
       <div className="portfolio-opening__neural" aria-hidden="true">
         {!reducedMotion && (
           <Suspense fallback={null}>
@@ -138,17 +156,17 @@ export function PortfolioOpening({ onEnter }: PortfolioOpeningProps) {
         <p className="portfolio-opening__role">{t.intro.role}</p>
 
         <div className="portfolio-opening__actions">
-          <button type="button" className="portfolio-opening__enter" onClick={enterWithMusic}>
+          <button type="button" className="portfolio-opening__enter" onClick={() => closeOpening(true)}>
             <Play size={14} aria-hidden="true" />
             <span>{t.intro.enterWithMusic}</span>
           </button>
-          <button type="button" className="portfolio-opening__enter portfolio-opening__enter--quiet" onClick={onEnter}>
+          <button type="button" className="portfolio-opening__enter portfolio-opening__enter--quiet" onClick={() => closeOpening()}>
             <span>{t.intro.enterWithoutMusic}</span>
           </button>
         </div>
       </div>
 
-      <span className="portfolio-opening__monogram" aria-hidden="true">VA</span>
+      <NameSignature className="portfolio-opening__monogram" />
       <span className="portfolio-opening__hint" aria-hidden="true">{t.intro.keyboardHint}</span>
     </dialog>
   );

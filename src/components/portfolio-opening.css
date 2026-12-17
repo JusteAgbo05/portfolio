@@ -20,6 +20,50 @@
   background: var(--bg);
 }
 
+.portfolio-opening__door {
+  position: absolute;
+  z-index: 20;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  border: 0;
+  background:
+    linear-gradient(135deg, transparent 48%, var(--cyan-dim) 49%, var(--cyan-dim) 50%, transparent 51%),
+    var(--bg);
+  pointer-events: none;
+  transition: transform 620ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.portfolio-opening__door--left {
+  left: 0;
+  border-right: 1px solid var(--cyan-dim);
+  transform: translateX(-102%);
+}
+
+.portfolio-opening__door--right {
+  right: 0;
+  border-left: 1px solid var(--cyan-dim);
+  transform: translateX(102%);
+}
+
+.portfolio-opening[data-closing='true'] .portfolio-opening__door--left,
+.portfolio-opening[data-closing='true'] .portfolio-opening__door--right {
+  transform: translateX(0);
+}
+
+.portfolio-opening[data-closing='true'] .portfolio-opening__content,
+.portfolio-opening[data-closing='true'] .portfolio-opening__monogram,
+.portfolio-opening[data-closing='true'] .portfolio-opening__hint {
+  opacity: 0;
+  transform: scale(0.965);
+  transition: opacity 320ms ease, transform 520ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.portfolio-opening[data-closing='true'] .portfolio-opening__neural {
+  opacity: 0;
+  transition: opacity 320ms ease;
+}
+
 .portfolio-opening__neural,
 .portfolio-opening__grain {
   position: absolute;
@@ -271,10 +315,9 @@
   z-index: 3;
   top: clamp(20px, 4vw, 48px);
   left: clamp(20px, 4vw, 48px);
+  width: clamp(112px, 12vw, 180px);
+  height: auto;
   color: var(--text);
-  font-family: var(--font-display);
-  font-size: 13px;
-  letter-spacing: 0.08em;
   animation: opening-copy-in 700ms 200ms ease-out both;
 }
 
@@ -411,6 +454,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .portfolio-opening__door,
+  .portfolio-opening[data-closing='true'] .portfolio-opening__content,
+  .portfolio-opening[data-closing='true'] .portfolio-opening__monogram,
+  .portfolio-opening[data-closing='true'] .portfolio-opening__hint,
+  .portfolio-opening[data-closing='true'] .portfolio-opening__neural {
+    transition: none;
+  }
+
   .portfolio-opening__neural,
   .portfolio-opening__eyebrow,
   .portfolio-opening__letter,
