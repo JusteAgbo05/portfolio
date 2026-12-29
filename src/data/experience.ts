@@ -18,7 +18,7 @@ export const experiences: Experience[] = [
     organization: 'Agence Nationale de la Météorologie du Bénin (METEO-BENIN)',
     organizationEn: 'National Meteorological Agency of Benin (METEO-BENIN)',
     location: 'Cotonou, Bénin',
-    period: 'Juil. 2025 – Oct. 2025',
+    period: 'Juil. 2025 – Nov. 2025',
     responsibilities: [
       'Analyse, traitement et contrôle qualité des données climatologiques et météorologiques.',
       'Participation aux études sur la variabilité climatique et à la modélisation descriptive.',
@@ -35,7 +35,7 @@ export const experiences: Experience[] = [
     organization: 'Direction Départementale de la SONEB Zou-Collines',
     organizationEn: 'SONEB Zou-Collines Departmental Directorate',
     location: 'Bénin',
-    period: 'Juil. 2023 – Août 2023',
+    period: 'Juil. 2023 – Oct. 2023',
     responsibilities: [
       'Assistance technique au diagnostic et à la résolution des pannes sur le réseau d’approvisionnement en eau.',
       'Support opérationnel à l’installation, au raccordement et à la maintenance des abonnés.',
